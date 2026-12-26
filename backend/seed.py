@@ -7,7 +7,10 @@ MONGO_URI = "mongodb://localhost:27017"
 DB_NAME = "twiggy"
 
 async def seed():
-    client = AsyncIOMotorClient(MONGO_URI)
+    import certifi
+    from motor.motor_asyncio import AsyncIOMotorClient
+
+    client = AsyncIOMotorClient(MONGO_URI, tlsCAFile=certifi.where())
     db = client[DB_NAME]
 
     data_dir = Path("data")

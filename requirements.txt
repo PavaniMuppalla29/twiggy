@@ -10,3 +10,5 @@ google-genai
 mcp>=1.0.0,<2.0.0
 pytest
 pytest-asyncio
+bcrypt==4.3.0
+certifi

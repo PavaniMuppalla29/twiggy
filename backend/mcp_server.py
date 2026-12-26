@@ -18,7 +18,10 @@ from backend.guardrails import (
 )
 
 MONGO_URI = "mongodb://localhost:27017"
-client = AsyncIOMotorClient(MONGO_URI)
+import certifi
+from motor.motor_asyncio import AsyncIOMotorClient
+
+client = AsyncIOMotorClient(MONGO_URI, tlsCAFile=certifi.where())
 db = client["twiggy"]
 
 FLAVOR_AND_CATEGORY_MAP: Dict[str, Dict[str, Any]] = {

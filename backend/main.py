@@ -20,6 +20,14 @@ from backend.agent import router as agent_router
 
 JWT_SECRET = "twiggy-super-secret-key-change-in-prod"
 JWT_ALG = "HS256"
+import traceback
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
+@app.exception_handler(Exception)
+async def debug_exception_handler(request: Request, exc: Exception):
+    traceback.print_exc()
+    return JSONResponse(status_code=500, content={"detail": str(exc)})
 
 # Mount FastMCP at /mcp using Streamable HTTP
 mcp_app = mcp.streamable_http_app()

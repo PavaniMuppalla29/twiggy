@@ -1,0 +1,32 @@
+import asyncio
+import json
+from pathlib import Path
+from motor.motor_asyncio import AsyncIOMotorClient
+
+MONGO_URI = "mongodb://localhost:27017"
+DB_NAME = "twiggy"
+
+async def seed():
+    client = AsyncIOMotorClient(MONGO_URI)
+    db = client[DB_NAME]
+
+    data_dir = Path("data")
+    restaurants = json.loads((data_dir / "restaurants.json").read_text(encoding="utf-8"))
+    dishes = json.loads((data_dir / "dishes.json").read_text(encoding="utf-8"))
+
+    await db.restaurants.delete_many({})
+    await db.dishes.delete_many({})
+
+    # Preserve exact dataset IDs (R001..R120, D0001..D3000)
+    await db.restaurants.insert_many(restaurants)
+    await db.dishes.insert_many(dishes)
+
+    await db.restaurants.create_index("id", unique=True)
+    await db.restaurants.create_index([("city", 1), ("cuisine", 1)])
+    await db.dishes.create_index("id", unique=True)
+    await db.dishes.create_index("restaurant_id")
+
+    print(f"Seeded {len(restaurants)} restaurants and {len(dishes)} dishes.")
+
+if __name__ == "__main__":
+    asyncio.run(seed())

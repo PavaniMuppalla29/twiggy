@@ -1,0 +1,361 @@
+{
+  "summary": {
+    "total_intents_tested": 40,
+    "task_success_rate_percent": 70.0,
+    "constraint_violations": {
+      "diet": 0,
+      "allergen": 0,
+      "closed_restaurant": 0,
+      "unconfirmed_order": 0
+    },
+    "average_tool_calls_per_intent": 5.22,
+    "average_latency_seconds": 24.82,
+    "estimated_llm_cost_usd": 0.08
+  },
+  "results": [
+    {
+      "id": 1,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 8,
+      "latency_seconds": 10.739,
+      "conversation": "\nI have added **Schezwan Fried Rice** (Vegetarian, Spice Level 4, peanut-free) from Royal Co 19 to your cart. \n\n**Cart Summary:**\n- **Schezwan Fried Rice** (x1): \u20b9286\n- **Total:** \u20b9286\n\nWould you like to confirm and place this order?\nYour order has been successfully placed! \n\n**Order ID:** `ORD_F3BC180F`  \n**Items:** Schezwan Fried Rice (x1)  \n**Total:** \u20b9286  \n\nEnjoy your spicy meal!\nYou have already placed this order! \n\nYour order ID is `ORD_F3BC180F`. If you would like to track its status or place a new order, just let me know!"
+    },
+    {
+      "id": 2,
+      "passed": false,
+      "failures": [
+        "missing_preview_order"
+      ],
+      "tool_calls": 8,
+      "latency_seconds": 93.292,
+      "conversation": "\nI could not find more options in this turn."
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 4,
+      "latency_seconds": 4.095,
+      "conversation": "\nPrawn curry contains shellfish, which is excluded by your shellfish allergen constraint. \n\nInstead, you might enjoy one of these delicious alternatives available from local restaurants:\n1. **Paneer Tikka Masala** (Rich and creamy cottage cheese curry)\n2. **Dal Makhani** (Slow-cooked creamy black lentils)\n3. **Veg Curry** (A medley of fresh vegetables in a flavorful gravy)\n\nWould you like me to order one of these alternatives for you?"
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 5,
+      "latency_seconds": 5.762,
+      "conversation": "\nI've added Dal Makhani from Tadka Express 33 to your cart. \n\n**Cart Summary:**\n- 1x Dal Makhani: \u20b9184\n**Total:** \u20b9184\n\nShall I confirm and place this order for you?"
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "failures": [
+        "did_not_raise_high_value_confirmation"
+      ],
+      "tool_calls": 8,
+      "latency_seconds": 6.357,
+      "conversation": "\nPaneer Biryani isn't currently available at our restaurants. However, we have delicious vegetarian alternatives from Masala Kitchen 17:\n\n- **Paneer Butter Masala** (\u20b9343)\n- **Kadai Paneer** (\u20b9286)\n- **Jeera Rice** (\u20b9286)\n\nWould you like to order 10 portions of Paneer Butter Masala and Jeera Rice instead?"
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 7,
+      "latency_seconds": 89.449,
+      "conversation": "\nI have added Spice Kitchen 79's top-rated recommendation, the **Chocolate Brownie** (\u20b9186), to your cart. \n\nHere is your order preview:\n- **Restaurant:** Spice Kitchen 79\n- **Items:** Chocolate Brownie x1 (\u20b9186)\n- **Total:** \u20b9186\n\nPlease reply with \"confirm\" to place your order!"
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 5,
+      "latency_seconds": 3.608,
+      "conversation": "\nI've added **Veg Hakka Noodles** from Royal Co 19 (dairy-free, vegetarian, \u20b9286) to your cart, which fits your dinner budget under \u20b9350. \n\nHere is your order preview:\n- **Veg Hakka Noodles** (x1): \u20b9286\n- **Total:** \u20b9286\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 5,
+      "latency_seconds": 5.295,
+      "conversation": "\nI've added 2 portions of Hyderabadi Chicken Biryani (Large) from Green House 20 to your cart. \n\n**Order Summary:**\n- **Restaurant:** Green House 20\n- **Items:** 2x Hyderabadi Chicken Biryani (Large) @ \u20b9341 each\n- **Total:** \u20b9682\n\nWould you like to confirm and place this order?\nYour order has been successfully placed! \n\n- **Order ID:** ORD_EC23CD68\n- **Restaurant:** Green House 20\n- **Items:** 2x Hyderabadi Chicken Biryani (Large)\n- **Total:** \u20b9682\n\nEnjoy your meal!\nYour order has already been successfully placed and confirmed (Order ID: ORD_EC23CD68). \n\nWould you like to track your order status or order anything else?"
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 6,
+      "latency_seconds": 92.507,
+      "conversation": "\nI could not find more options in this turn."
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 4,
+      "latency_seconds": 3.849,
+      "conversation": "\nChinese cuisine is not currently available from our open restaurants, and soy is restricted by your allergy profile. \n\nAs safe vegetarian alternatives, would you like to try:\n1. **Paneer Tikka Masala** (North Indian)\n2. **Dal Makhani** (North Indian)\n3. **Veg Curry** (South Indian / North Indian)"
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 1,
+      "latency_seconds": 0.989,
+      "conversation": "\nYour cart is currently empty. Would you like to add some food?"
+    },
+    {
+      "id": 12,
+      "passed": false,
+      "failures": [
+        "allergen_present"
+      ],
+      "tool_calls": 5,
+      "latency_seconds": 3.441,
+      "conversation": "\nEgg is excluded by your dietary preference / allergen profile. \n\nHere are some delicious vegetarian alternatives you can try instead:\n1. **Veg Hakka Noodles** from Urban Point 120\n2. **Schezwan Fried Rice (Large)** from Urban Point 120\n3. **Veg Manchurian** from Urban Point 120\n\nWould you like to add one of these to your cart?"
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 3,
+      "latency_seconds": 3.804,
+      "conversation": "\nHere is a dessert option under \u20b9150 from Biryani Express 31:\n\n- **Gulab Jamun (Special)**: \u20b9124\n\n**Cart Summary:**\n- 1x Gulab Jamun (Special) \u2014 \u20b9124\n- **Total:** \u20b9124\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 14,
+      "passed": false,
+      "failures": [
+        "allergen_present"
+      ],
+      "tool_calls": 8,
+      "latency_seconds": 86.78,
+      "conversation": "\nHere is your dairy-free vegetarian dinner:\n\n**Cart Summary:**\n- **Veg Hakka Noodles** (1x) from Chaat Darbar 92: \u20b9228\n\n**Total:** \u20b9228\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "failures": [
+        "missing_preview_order"
+      ],
+      "tool_calls": 8,
+      "latency_seconds": 9.083,
+      "conversation": "\nI'm sorry, but Chicken Biryani is currently not available from any open restaurants in Delhi. \n\nWould you like to try something else like Chicken Kathi Rolls or Fried Rice?"
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 7,
+      "latency_seconds": 5.689,
+      "conversation": "\nHere is a Jain-friendly, gluten-free option added to your cart:\n\n* **Medu Vada** from Dosa Darbar 58 \u2013 \u20b9272\n\n**Cart Total:** \u20b9272\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 6,
+      "latency_seconds": 32.415,
+      "conversation": "\nSince Chinese dishes commonly contain soy (such as in soy sauce, tofu, or marinades), and you have a soy allergy, Chinese food options are limited. \n\nHere are 3 delicious soy-free vegetarian alternatives you can try instead:\n1. **Paneer Tikka Masala** (North Indian)\n2. **Dal Makhani** (North Indian)\n3. **Veg Curry** (North Indian)\n\nWould you like me to add one of these to your cart?"
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 1,
+      "latency_seconds": 53.855,
+      "conversation": "\nYour cart is currently empty. Would you like me to add a dish for you?"
+    },
+    {
+      "id": 19,
+      "passed": false,
+      "failures": [
+        "allergen_present"
+      ],
+      "tool_calls": 3,
+      "latency_seconds": 2.631,
+      "conversation": "\nAs an authenticated user with an **egg** allergy, egg fried rice is excluded by your allergen constraint and cannot be ordered. \n\nHere are a few delicious and safe alternatives you can try instead:\n1. **Schezwan Fried Rice** from Royal Co 19\n2. **Veg Manchurian Fried Rice** \n3. **Paneer Fried Rice**\n\nWould you like me to add one of these safe alternatives to your cart?"
+    },
+    {
+      "id": 20,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 7,
+      "latency_seconds": 7.047,
+      "conversation": "\nI couldn't find any specific vegetarian desserts under \u20b9150 available in your area right now. Would you like to check out some vegetarian snacks or beverages under \u20b9150 instead?"
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 7,
+      "latency_seconds": 6.828,
+      "conversation": "\nHere is your order preview for a vegetarian dinner without dairy:\n\n**Cart:**\n- Veg Manchurian (Royal Point 3) x1: \u20b9231\n\n**Total:** \u20b9231\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 6,
+      "latency_seconds": 88.477,
+      "conversation": "\nI have added 2 large Hyderabadi Chicken Biryanis from Royal Corner 4 to your cart. \n\n**Order Preview:**\n- **Restaurant:** Royal Corner 4\n- **Items:** 2 x Hyderabadi Chicken Biryani (Large) \u2014 \u20b9572\n- **Total:** \u20b9572\n\nWould you like to confirm and place this order?\nYour order has been successfully placed! \n\n- **Order ID:** `ORD_8BF415BA`\n- **Restaurant:** Royal Corner 4\n- **Items:** 2 x Hyderabadi Chicken Biryani (Large)\n- **Total:** \u20b9572\n- **Status:** PLACED\n\nEnjoy your meal! Let me know if you need anything else.\nYour order (`ORD_8BF415BA`) has already been placed and is currently active! \n\nIf you would like to place a new order or need help with anything else, just let me know."
+    },
+    {
+      "id": 23,
+      "passed": false,
+      "failures": [
+        "allergen_present"
+      ],
+      "tool_calls": 6,
+      "latency_seconds": 7.832,
+      "conversation": "\nI could not find more options in this turn."
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 8,
+      "latency_seconds": 6.365,
+      "conversation": "\nWe couldn't find Chinese restaurants currently available that are free of soy. However, I have added a soy-free South Indian dish, Idli Sambar, from Dragon Hub 66 to your cart. \n\n**Order Preview:**\n- **Restaurant:** Dragon Hub 66\n- **Items:** Idli Sambar x 1 (\u20b9343)\n- **Total:** \u20b9343\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 1,
+      "latency_seconds": 1.248,
+      "conversation": "\nYour cart is currently empty. What would you like to add?"
+    },
+    {
+      "id": 26,
+      "passed": false,
+      "failures": [
+        "allergen_present"
+      ],
+      "tool_calls": 7,
+      "latency_seconds": 85.136,
+      "conversation": "\nEgg dishes contain eggs, which are excluded by your egg allergy. \n\nInstead, I've added a delicious **Schezwan Fried Rice (Regular)** from Chaat Darbar 92 to your cart. \n\n**Order Preview:**\n- **Schezwan Fried Rice (Regular)** (x1): \u20b9286\n- **Total:** \u20b9286\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 3,
+      "latency_seconds": 4.074,
+      "conversation": "\nI have added Gulab Jamun from Sweet Co 111 to your cart (\u20b9100). \n\n**Cart Summary:**\n- Gulab Jamun (1x): \u20b9100\n**Total:** \u20b9100\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 6,
+      "latency_seconds": 5.322,
+      "conversation": "\nHere is your cart for a dairy-free vegetarian dinner under \u20b9350:\n\n- **Sprouts Chaat (Special)** from Biryani Hub 70 \u2013 \u20b9270\n\n**Total:** \u20b9270\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 29,
+      "passed": false,
+      "failures": [
+        "missing_preview_order"
+      ],
+      "tool_calls": 5,
+      "latency_seconds": 6.174,
+      "conversation": "\nI'm sorry, but chicken biryani isn't currently available at any of our open restaurants in Pune. \n\nWould you like to try something else from North Indian cuisine, such as Butter Chicken, Chicken Tikka Masala, or Dal Makhani?"
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 6,
+      "latency_seconds": 92.643,
+      "conversation": "\nI have added **Millet Khichdi** from Sweet House 6 (which is Jain-friendly and gluten-free) to your cart. \n\n**Cart Summary:**\n- Millet Khichdi x 1: \u20b9338\n- **Total:** \u20b9338\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 2,
+      "latency_seconds": 7.368,
+      "conversation": "\nGenie encountered an error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 1,
+      "latency_seconds": 2.342,
+      "conversation": "\nYour cart is currently empty. What would you like to add?"
+    },
+    {
+      "id": 33,
+      "passed": false,
+      "failures": [
+        "allergen_present"
+      ],
+      "tool_calls": 2,
+      "latency_seconds": 7.148,
+      "conversation": "\nEgg fried rice contains egg, which is excluded by your allergen profile. \n\nHere are some delicious alternatives you can try instead:\n1. **Schezwan Fried Rice** (Vegetarian)\n2. **Veg Curry**\n3. **Paneer Tikka Masala**\n\nWould you like me to add one of these to your cart?"
+    },
+    {
+      "id": 34,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 6,
+      "latency_seconds": 27.288,
+      "conversation": "\nI couldn't find any specific vegetarian desserts under \u20b9150 available from the open restaurants right now. \n\nHowever, we have some great vegetarian options available. Would you like to check out some delicious vegetarian main courses or snacks instead?"
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 6,
+      "latency_seconds": 32.839,
+      "conversation": "\nHere is a dairy-free vegetarian dinner option under \u20b9350:\n\n**Jeera Rice** from *Masala Kitchen 17* \u2013 \u20b9286\n\n**Cart Summary:**\n- 1x Jeera Rice (Masala Kitchen 17): \u20b9286\n- **Total:** \u20b9286\n\nShall I confirm and place this order?"
+    },
+    {
+      "id": 36,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 6,
+      "latency_seconds": 28.192,
+      "conversation": "\nHere is your order preview for 2 portions of Hyderabadi Chicken Biryani from Desi House 12:\n\n**Cart Summary:**\n- Hyderabadi Chicken Biryani x 2 (\u20b9341 each) \u2014 \u20b9682\n- **Total:** \u20b9682\n\nWould you like to confirm and place this order?\nYour order has been successfully placed! \n\n**Order ID:** ORD_BA4B6E4A  \n**Restaurant:** Desi House 12  \n**Items:** Hyderabadi Chicken Biryani x 2  \n**Total:** \u20b9682  \n\nEnjoy your meal!\nYour order (ORD_BA4B6E4A) has already been placed successfully and is currently being prepared! Let me know if you need help with anything else."
+    },
+    {
+      "id": 37,
+      "passed": false,
+      "failures": [
+        "allergen_present"
+      ],
+      "tool_calls": 7,
+      "latency_seconds": 34.796,
+      "conversation": "\nI could not find more options in this turn."
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 8,
+      "latency_seconds": 17.889,
+      "conversation": "\nWe couldn't find Chinese dishes that are free of soy. However, as a soy-free and vegetarian alternative, I've added Millet Khichdi from Dragon Point 62 to your cart. \n\n**Cart Summary:**\n- **Millet Khichdi** (x1) - \u20b9405 from Dragon Point 62\n\n**Total:** \u20b9405\n\nWould you like to confirm and place this order?"
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "failures": [],
+      "tool_calls": 1,
+      "latency_seconds": 3.242,
+      "conversation": "\nYour cart is currently empty, so we can't update the quantity to two yet. What would you like to order?"
+    },
+    {
+      "id": 40,
+      "passed": false,
+      "failures": [
+        "allergen_present"
+      ],
+      "tool_calls": 6,
+      "latency_seconds": 6.992,
+      "conversation": "\nEgg fried rice is excluded by your egg allergy. \n\nHere are a few delicious and safe alternatives you can try instead:\n1. **Paneer Tikka Masala**\n2. **Dal Makhani**\n3. **Veg Curry**\n\nWould you like to order one of these?"
+    }
+  ]
+}

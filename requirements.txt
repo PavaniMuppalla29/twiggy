@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+httpx
+motor
+pymongo
+PyJWT
+bcrypt
+python-dotenv
+google-genai
+mcp
+pytest
+pytest-asyncio

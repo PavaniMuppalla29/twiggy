@@ -1,6 +1,7 @@
 import contextvars
 import hashlib
 import json
+import os
 import re
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -17,11 +18,11 @@ from backend.guardrails import (
     validate_dish_for_user,
 )
 
-MONGO_URI = "mongodb://localhost:27017"
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 import certifi
-from motor.motor_asyncio import AsyncIOMotorClient
 
-client = AsyncIOMotorClient(MONGO_URI, tlsCAFile=certifi.where())
+client_kwargs = {"tlsCAFile": certifi.where()} if MONGO_URI.startswith("mongodb+srv://") else {}
+client = AsyncIOMotorClient(MONGO_URI, **client_kwargs)
 db = client["twiggy"]
 
 FLAVOR_AND_CATEGORY_MAP: Dict[str, Dict[str, Any]] = {

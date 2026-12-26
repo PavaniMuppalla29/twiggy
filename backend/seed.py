@@ -1,16 +1,16 @@
 import asyncio
 import json
+import os
 from pathlib import Path
+import certifi
 from motor.motor_asyncio import AsyncIOMotorClient
 
-MONGO_URI = "mongodb://localhost:27017"
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 DB_NAME = "twiggy"
 
 async def seed():
-    import certifi
-    from motor.motor_asyncio import AsyncIOMotorClient
-
-    client = AsyncIOMotorClient(MONGO_URI, tlsCAFile=certifi.where())
+    client_kwargs = {"tlsCAFile": certifi.where()} if MONGO_URI.startswith("mongodb+srv://") else {}
+    client = AsyncIOMotorClient(MONGO_URI, **client_kwargs)
     db = client[DB_NAME]
 
     data_dir = Path("data")

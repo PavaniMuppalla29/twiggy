@@ -10,7 +10,8 @@ const prompts = ['Spicy veg under ₹300, no peanuts', 'Find vegetarian dinner n
 
 type Profile = { user_id?: string; name?: string; email?: string; city?: string; address?: string; diet?: string; allergens?: string[]; budget?: number; spice_level?: string }
 type CartItem = { dish_id: string; name: string; price: number; quantity: number }
-type Cart = { items?: CartItem[]; total?: number }
+type Cart = { items?: CartItem[]; subtotal?: number; total?: number; restaurant_id?: string | null; restaurant_name?: string | null }
+const emptyCart = (): Cart => ({ items: [], subtotal: 0, total: 0, restaurant_id: null, restaurant_name: null })
 type Trace = { name: string; args?: unknown; result?: unknown; summary?: string }
 type Turn = { id: number; role: 'user' | 'assistant'; text: string; trace: Trace[] }
 type Theme = 'white' | 'black'
@@ -86,7 +87,7 @@ export default function App() {
     try { const body = await authenticatedRequest('/api/auth/me'); const next = body.user || body; setProfile(next); localStorage.setItem('twiggy_profile', JSON.stringify(next)) }
     catch (e) { if ((e as Error).message.includes('401') || (e as Error).message.includes('bearer')) { setToken(''); setProfile({}); setCart({}); setOrders([]); setAuthOpen(false) } }
   }
-  const refreshCart = async () => { if (!token) return; try { setCart(await authenticatedRequest('/api/cart')) } catch { setCart({}) } }
+  const refreshCart = async () => { if (!token) return; try { const next = await authenticatedRequest('/api/cart'); setCart(next?.items ? next : emptyCart()) } catch { setCart(emptyCart()) } }
   const refreshOrders = async () => { if (!token) return; try { setOrders(await authenticatedRequest('/api/orders')) } catch { setOrders([]) } }
 
   useEffect(() => {
@@ -142,7 +143,15 @@ export default function App() {
     } catch (e) { setError((e as Error).message) } finally { setStreaming(false); refreshCart(); refreshOrders() }
   }
   const updateCart = async (item: CartItem, quantity: number) => { try { await authenticatedRequest('/api/cart/items', { method: 'POST', body: JSON.stringify({ dish_id: item.dish_id, quantity }) }); await refreshCart() } catch (e) { setError((e as Error).message) } }
-  const clearCart = async () => { try { await Promise.all((cart.items || []).map(item => authenticatedRequest(`/api/cart/items/${item.dish_id}`, { method: 'DELETE' }))); await refreshCart() } catch (e) { setError((e as Error).message) } }
+  const clearCart = async () => {
+    setCart(emptyCart())
+    try {
+      await Promise.all((cart.items || []).map(item => authenticatedRequest(`/api/cart/items/${item.dish_id}`, { method: 'DELETE' })))
+      setCart(emptyCart())
+    } catch (e) {
+      setError((e as Error).message)
+    }
+  }
   const cancelOrder = async (id: string) => { try { await authenticatedRequest(`/api/orders/${id}/cancel`, { method: 'POST', body: '{}' }); await refreshOrders() } catch (e) { setError((e as Error).message) } }
   const logout = () => {
     const key = chatStorageKey(profile, token)
@@ -162,7 +171,7 @@ export default function App() {
   }
   const copyText = async (text: string, id: number) => { await navigator.clipboard.writeText(text); setCopied(id); window.setTimeout(() => setCopied(null), 1500) }
   const onComposerKey = (event: KeyboardEvent<HTMLTextAreaElement>) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(message) } }
-  const total = cart.total ?? cart.items?.reduce((sum, item) => sum + item.price * item.quantity, 0) ?? 0
+  const total = cart.items?.length ? (cart.total ?? cart.subtotal ?? cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0)) : 0
   const budget = profile.budget ?? 0
   const itemCount = cart.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 0
   const firstName = (profile.name || profile.email || 'User').trim().split(/[\s@]+/, 1)[0]
@@ -193,7 +202,7 @@ export default function App() {
             <div ref={chatEnd} /></div>{confirmationId && <button type="button" className="confirm-button" onClick={() => sendMessage('yes, confirm and place it')}>Confirm &amp; Place Order</button>}{error && <div className="error">{error}</div>}<form className="composer" onSubmit={e => { e.preventDefault(); sendMessage(message) }}><textarea value={message} onChange={e => setMessage(e.target.value)} onKeyDown={onComposerKey} placeholder="Ask Genie..." disabled={streaming} rows={1} /><div className="composer-meta"><span>{message.length}/2000</span><button type="submit" disabled={streaming || !message.trim()}>Send</button></div></form></section>
       </main>}
 
-    {cartOpen && <div className="overlay" onMouseDown={e => { if (e.target === e.currentTarget) setCartOpen(false) }}><aside className="drawer"><div className="drawer-head"><h2>Live Cart</h2><button type="button" className="close" onClick={() => setCartOpen(false)}><X size={18} /></button></div>{!cart.items?.length ? <p className="muted-empty">Your cart is ready for something delicious.</p> : cart.items.map(item => <div className="cart-item" key={item.dish_id}><div className="cart-item-main"><b>{item.name}</b><span>₹{item.price}</span></div><div className="quantity"><button type="button" onClick={() => updateCart(item, item.quantity - 1)}><Minus size={13} /></button><span>{item.quantity}</span><button type="button" onClick={() => updateCart(item, item.quantity + 1)}><Plus size={13} /></button></div></div>)}<div className="totals"><div><span>Subtotal</span><b>₹{total}</b></div><div className="budget-row"><span>Budget {budget ? `₹${budget}` : '—'}</span><span>{budget ? `${Math.round(total / budget * 100)}%` : ''}</span></div><div className="budget-track"><i style={{ width: `${Math.min(100, budget ? total / budget * 100 : 0)}%` }} /></div></div><div className="drawer-actions"><button type="button" className="primary" onClick={() => { setCartOpen(false); sendMessage('checkout') }}>Checkout</button><button type="button" onClick={clearCart} disabled={!cart.items?.length}>Clear cart</button></div></aside></div>}
+    {cartOpen && <div className="overlay" onMouseDown={e => { if (e.target === e.currentTarget) setCartOpen(false) }}><aside className="drawer"><div className="drawer-head"><h2>Live Cart</h2><button type="button" className="close" onClick={() => setCartOpen(false)}><X size={18} /></button></div>{!cart.items?.length ? <p className="muted-empty">Your cart is ready for something delicious.</p> : cart.items.map(item => <div className="cart-item" key={item.dish_id}><div className="cart-item-main"><b>{item.name}</b><span>₹{item.price}</span></div><div className="quantity"><button type="button" onClick={() => updateCart(item, item.quantity - 1)}><Minus size={13} /></button><span>{item.quantity}</span><button type="button" onClick={() => updateCart(item, item.quantity + 1)}><Plus size={13} /></button></div></div>)}{cart.items?.length ? <><div className="totals"><div><span>Subtotal</span><b>₹{total}</b></div><div className="budget-row"><span>Budget {budget ? `₹${budget}` : '—'}</span><span>{budget ? `${Math.round(total / budget * 100)}%` : ''}</span></div><div className="budget-track"><i style={{ width: `${Math.min(100, budget ? total / budget * 100 : 0)}%` }} /></div></div><div className="drawer-actions"><button type="button" className="primary" onClick={() => { setCartOpen(false); sendMessage('checkout') }}>Checkout</button><button type="button" onClick={clearCart}>Clear cart</button></div></> : null}</aside></div>}
     {ordersOpen && <div className="overlay" onMouseDown={e => { if (e.target === e.currentTarget) setOrdersOpen(false) }}><aside className="drawer"><div className="drawer-head"><h2>Orders</h2><button type="button" className="close" onClick={() => setOrdersOpen(false)}><X size={18} /></button></div><button type="button" className="refresh" onClick={refreshOrders}>Refresh</button>{!orders.length ? <p className="muted-empty">No orders yet.</p> : orders.map(order => <div className="order-card" key={order.order_id}><div><b>{order.order_id}</b><span>₹{order.total}</span></div><div className="order-status">{order.status}</div>{!['OUT_FOR_DELIVERY','DELIVERED','CANCELLED'].includes(order.status) && <button type="button" onClick={() => cancelOrder(order.order_id)}>Cancel</button>}</div>)}</aside></div>}
     {authOpen && <div className="drawer-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false) }}><AuthModal mode={authMode} setMode={setAuthMode} persistSession={persistSession} close={() => setAuthOpen(false)} error={error} setError={setError} /></div>}
     {toast && <div className="toast">{toast}</div>}

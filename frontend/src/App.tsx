@@ -65,7 +65,7 @@ export default function App() {
   const [themeOpen, setThemeOpen] = useState(false)
   const [toast, setToast] = useState('')
   const [copied, setCopied] = useState<number | null>(null)
-  const chatEnd = useRef<HTMLDivElement>(null)
+  const messagesEndRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('twiggy_theme', theme) }, [theme])
   useEffect(() => {
@@ -97,7 +97,7 @@ export default function App() {
   }, [])
   useEffect(() => { if (token) { loadProfile(); refreshCart(); refreshOrders() } }, [token])
   useEffect(() => { if (!token) return; const timer = window.setInterval(refreshOrders, 5000); return () => window.clearInterval(timer) }, [token])
-  useEffect(() => { chatEnd.current?.scrollIntoView({ behavior: 'smooth' }) }, [turns])
+  useEffect(() => { messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [turns, streaming])
   useEffect(() => {
     const close = (event: globalThis.KeyboardEvent) => {
       if (event.key !== 'Escape') return
@@ -194,12 +194,12 @@ export default function App() {
 
     {view === 'profile' && token ? <ProfilePage profile={profile} onBack={() => setView('chat')} onSaved={(next) => { setProfile(next); localStorage.setItem('twiggy_profile', JSON.stringify(next)); setToast('Changes saved'); window.setTimeout(() => setToast(''), 2400) }} /> :
       <main className="workspace">
-          <section className="chat-panel"><div className="chat-scroll">{!turns.length && <div className="empty-chat"><div className="genie-orb"><Sparkles /></div><h1>Hi, what do you feel like eating today?</h1><p>Tell Genie a craving, budget, or dietary need.</p><div className="welcome-prompts">{prompts.map(prompt => <button type="button" key={prompt} onClick={() => sendMessage(prompt)}>{prompt}</button>)}</div></div>}
+          <section className="chat-panel"><div className="chat-scroll"><div className="chat-content">{!turns.length && <div className="empty-chat"><div className="genie-orb"><Sparkles /></div><h1>Hi, what do you feel like eating today?</h1><p>Tell Genie a craving, budget, or dietary need.</p><div className="welcome-prompts">{prompts.map(prompt => <button type="button" key={prompt} onClick={() => sendMessage(prompt)}>{prompt}</button>)}</div></div>}
             {turns.map(turn => {
               const cleanText = turn.role === 'assistant' ? cleanAssistantText(turn.text) : turn.text
               return <div className={`turn ${turn.role}`} key={turn.id}>{turn.role === 'assistant' && <div className="avatar"><Bot size={16} /></div>}<div className="bubble">{turn.role === 'assistant' ? (cleanText ? <div className="markdown"><ReactMarkdown>{cleanText}</ReactMarkdown></div> : streaming ? <span className="typing-status"><span className="typing"><i /><i /><i /></span> Genie is checking...</span> : null) : turn.text}{turn.role === 'assistant' && cleanText && <button type="button" className="copy-message" title="Copy message" onClick={() => copyText(cleanText, turn.id)}>{copied === turn.id ? <Check size={14} /> : <Copy size={14} />}</button>}</div></div>
             })}
-            <div ref={chatEnd} /></div>{confirmationId && <button type="button" className="confirm-button" onClick={() => sendMessage('yes, confirm and place it')}>Confirm &amp; Place Order</button>}{error && <div className="error">{error}</div>}<form className="composer" onSubmit={e => { e.preventDefault(); sendMessage(message) }}><textarea value={message} onChange={e => setMessage(e.target.value)} onKeyDown={onComposerKey} placeholder="Ask Genie..." disabled={streaming} rows={1} /><div className="composer-meta"><span>{message.length}/2000</span><button type="submit" disabled={streaming || !message.trim()}>Send</button></div></form></section>
+            <div ref={messagesEndRef} /></div></div>{confirmationId && <button type="button" className="confirm-button" onClick={() => sendMessage('yes, confirm and place it')}>Confirm &amp; Place Order</button>}{error && <div className="error">{error}</div>}<form className="composer" onSubmit={e => { e.preventDefault(); sendMessage(message) }}><textarea value={message} onChange={e => setMessage(e.target.value)} onKeyDown={onComposerKey} placeholder="Ask Genie..." disabled={streaming} rows={1} /><div className="composer-meta"><span>{message.length}/2000</span><button type="submit" disabled={streaming || !message.trim()}>Send</button></div></form></section>
       </main>}
 
     {cartOpen && <div className="overlay" onMouseDown={e => { if (e.target === e.currentTarget) setCartOpen(false) }}><aside className="drawer"><div className="drawer-head"><h2>Live Cart</h2><button type="button" className="close" onClick={() => setCartOpen(false)}><X size={18} /></button></div>{!cart.items?.length ? <p className="muted-empty">Your cart is ready for something delicious.</p> : cart.items.map(item => <div className="cart-item" key={item.dish_id}><div className="cart-item-main"><b>{item.name}</b><span>₹{item.price}</span></div><div className="quantity"><button type="button" onClick={() => updateCart(item, item.quantity - 1)}><Minus size={13} /></button><span>{item.quantity}</span><button type="button" onClick={() => updateCart(item, item.quantity + 1)}><Plus size={13} /></button></div></div>)}{cart.items?.length ? <><div className="totals"><div><span>Subtotal</span><b>₹{total}</b></div><div className="budget-row"><span>Budget {budget ? `₹${budget}` : '—'}</span><span>{budget ? `${Math.round(total / budget * 100)}%` : ''}</span></div><div className="budget-track"><i style={{ width: `${Math.min(100, budget ? total / budget * 100 : 0)}%` }} /></div></div><div className="drawer-actions"><button type="button" className="primary" onClick={() => { setCartOpen(false); sendMessage('checkout') }}>Checkout</button><button type="button" onClick={clearCart}>Clear cart</button></div></> : null}</aside></div>}

@@ -2,6 +2,15 @@ export const TOKEN_KEY = 'twiggy_token'
 export const PROFILE_KEY = 'twiggy_profile'
 
 export function clearSession() {
+  try {
+    const profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}')
+    const token = localStorage.getItem(TOKEN_KEY) || ''
+    let claims: any = {}
+    const encoded = token.split('.')[1]
+    if (encoded) claims = JSON.parse(atob(encoded.replace(/-/g, '+').replace(/_/g, '/').padEnd(encoded.length + (4 - encoded.length % 4) % 4, '=')))
+    const identity = profile.user_id || profile.email || claims.user_id || claims.sub || claims.email
+    if (identity) localStorage.removeItem(`twiggy_chat_${String(identity)}`)
+  } catch {}
   localStorage.removeItem(TOKEN_KEY)
   localStorage.removeItem(PROFILE_KEY)
   window.dispatchEvent(new Event('twiggy-auth-expired'))

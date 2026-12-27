@@ -321,7 +321,24 @@ async def chat_stream(body: ChatRequest, request: Request):
                 contents=contents,
                 config=final_config,
             )
-            final_text = final_response.text or "I could not find more options in this turn."
+            final_text = final_response.text
+            if not final_text:
+                summary_contents = list(contents)
+                summary_contents.append(types.Content(
+                    role="user",
+                    parts=[types.Part(text="Based on the tool results already available above, give the user a clear, helpful summary of the outcome and next steps.")],
+                ))
+                recovery_response, _ = await _generate_with_fallback(
+                    api_key,
+                    client,
+                    model="gemini-3.5-flash-lite",
+                    contents=summary_contents,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_INSTRUCTIONS + profile_instruction,
+                        tools=[],
+                    ),
+                )
+                final_text = recovery_response.text or "I could not find more options in this turn."
             for i in range(0, len(final_text), 24):
                 yield _sse("token", final_text[i:i + 24])
             yield _sse("done", {})

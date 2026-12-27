@@ -157,7 +157,19 @@ def _retry_delay_seconds(exc: Exception, attempt: int) -> float:
     return (15, 30, 45, 60)[attempt]
 
 
-async def _generate_with_retry(
+FALLBACK_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+]
+
+
+def _is_fallback_error(exc: Exception) -> bool:
+    text = str(exc).upper()
+    return "503" in text or "UNAVAILABLE" in text or "429" in text
+
+
+async def _generate_with_fallback(
     api_key: str,
     client,
     *,
@@ -165,29 +177,41 @@ async def _generate_with_retry(
     contents,
     config,
 ):
-    for attempt in range(4):
-        try:
-            response = await asyncio.to_thread(
-                client.models.generate_content,
-                model=model,
-                contents=contents,
-                config=config,
-            )
-            return response, client
-        except (httpx.RemoteProtocolError, httpx.ConnectError, httpx.ReadTimeout) as exc:
-            if attempt == 3:
-                raise
-            if isinstance(exc, httpx.RemoteProtocolError):
-                client = genai.Client(
-                    api_key=api_key,
-                    http_options=types.HttpOptions(timeout=60000),
+    del model
+    last_error = None
+    for fallback_model in FALLBACK_MODELS:
+        fallback_attempt = 0
+        network_attempt = 0
+        while True:
+            try:
+                response = await asyncio.to_thread(
+                    client.models.generate_content,
+                    model=fallback_model,
+                    contents=contents,
+                    config=config,
                 )
-            await asyncio.sleep(_retry_delay_seconds(exc, attempt))
-        except Exception as exc:
-            if not _is_rate_limit_error(exc) or attempt == 3:
-                raise
-            await asyncio.sleep(_retry_delay_seconds(exc, attempt))
-    raise RuntimeError("Gemini request retry attempts exhausted.")
+                return response, client
+            except (httpx.RemoteProtocolError, httpx.ConnectError, httpx.ReadTimeout) as exc:
+                last_error = exc
+                if network_attempt == 3:
+                    raise
+                if isinstance(exc, httpx.RemoteProtocolError):
+                    client = genai.Client(
+                        api_key=api_key,
+                        http_options=types.HttpOptions(timeout=60000),
+                    )
+                await asyncio.sleep(_retry_delay_seconds(exc, network_attempt))
+                network_attempt += 1
+            except Exception as exc:
+                last_error = exc
+                if not _is_fallback_error(exc):
+                    raise
+                if fallback_attempt == 0:
+                    fallback_attempt += 1
+                    await asyncio.sleep(1.5)
+                    continue
+                break
+    raise RuntimeError("Gemini fallback attempts exhausted.") from last_error
 
 
 @router.post("/api/chat/stream")
@@ -233,7 +257,7 @@ async def chat_stream(body: ChatRequest, request: Request):
 
             get_menu_calls = 0
             for iteration in range(8):
-                response, client = await _generate_with_retry(
+                response, client = await _generate_with_fallback(
                     api_key,
                     client,
                     model="gemini-3.5-flash-lite",
@@ -290,7 +314,7 @@ async def chat_stream(body: ChatRequest, request: Request):
                 system_instruction=SYSTEM_INSTRUCTIONS + profile_instruction,
                 tools=[],
             )
-            final_response, _ = await _generate_with_retry(
+            final_response, _ = await _generate_with_fallback(
                 api_key,
                 client,
                 model="gemini-3.5-flash-lite",

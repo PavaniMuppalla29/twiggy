@@ -3,7 +3,9 @@ import json
 import os
 from pathlib import Path
 import certifi
+from dotenv import load_dotenv
 from motor.motor_asyncio import AsyncIOMotorClient
+load_dotenv()
 
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 DB_NAME = "twiggy"
